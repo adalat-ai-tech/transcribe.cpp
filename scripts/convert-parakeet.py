@@ -344,10 +344,7 @@ VARIANT_PROFILES: dict[str, dict] = {
     # warm-started from AI4Bharat MahaDhwani; the four cfgs differ only in
     # language. Their pre_encode is NeMo `striding` (two full k=3 s=2 convs,
     # 4x), not FastConformer `dw_striding`. Shipped TDT-only, dropping the aux
-    # CTC head, like parakeet-tdt_ctc-110m / -1.1b. length_masking "nemo":
-    # NeMo masks the subsampler at every batch size from n_samples / hop; at
-    # 4x one clip length in four otherwise gets a real-looking encoder frame
-    # from the zeroed trailing mel frame.
+    # CTC head, like parakeet-tdt_ctc-110m / -1.1b.
     "koyal-hi-120m-1.0": {
         "variant": "koyal-hi-120m-1.0",
         "display_name": "Koyal Hindi 120M",
@@ -358,7 +355,6 @@ VARIANT_PROFILES: dict[str, dict] = {
         "expected_vocab_size": 512,
         "languages": ["hi"],
         "lang_detect": False,
-        "length_masking": "nemo",
         "license": "cc-by-4.0",
         "license_name": "Creative Commons Attribution 4.0",
         "license_link": "https://creativecommons.org/licenses/by/4.0/",
@@ -373,7 +369,6 @@ VARIANT_PROFILES: dict[str, dict] = {
         "expected_vocab_size": 512,
         "languages": ["kn"],
         "lang_detect": False,
-        "length_masking": "nemo",
         "license": "cc-by-4.0",
         "license_name": "Creative Commons Attribution 4.0",
         "license_link": "https://creativecommons.org/licenses/by/4.0/",
@@ -388,7 +383,6 @@ VARIANT_PROFILES: dict[str, dict] = {
         "expected_vocab_size": 512,
         "languages": ["ml"],
         "lang_detect": False,
-        "length_masking": "nemo",
         "license": "cc-by-4.0",
         "license_name": "Creative Commons Attribution 4.0",
         "license_link": "https://creativecommons.org/licenses/by/4.0/",
@@ -403,7 +397,6 @@ VARIANT_PROFILES: dict[str, dict] = {
         "expected_vocab_size": 512,
         "languages": ["te"],
         "lang_detect": False,
-        "length_masking": "nemo",
         "license": "cc-by-4.0",
         "license_name": "Creative Commons Attribution 4.0",
         "license_link": "https://creativecommons.org/licenses/by/4.0/",
@@ -2167,8 +2160,6 @@ def convert(model_spec: str, out_path: Path, repo_id: str | None = None,
     elif profile.get("transformers_runtime"):
         writer.add_string("stt.parakeet.encoder.length_masking", "transformers")
         writer.add_string("stt.parakeet.tdt.symbol_budget", "global")
-    elif profile.get("length_masking"):
-        writer.add_string("stt.parakeet.encoder.length_masking", profile["length_masking"])
 
     # VAD head shape from the checkpoint; segmenter constants are kestrel's
     # runtime policy, written here so the C++ does not hard-code a copy.

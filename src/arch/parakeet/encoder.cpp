@@ -325,7 +325,7 @@ EncoderBuild build_encoder_graph(ggml_context *                     ctx,
     if (n_batch < 1) {
         n_batch = 1;
     }
-    const bool       var_len_masks = batch_var_len && (n_batch > 1 || hp.masks_every_run());
+    const bool       var_len_masks = batch_var_len && (n_batch > 1 || hp.kestrel_length_masking);
     conf::ConvPolicy policy{};
     // A 1x1 pointwise conv cannot mix time frames, so masking after its
     // ReLU also implements Transformers' mask-after-every-conv semantics.

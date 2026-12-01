@@ -194,17 +194,6 @@ struct ParakeetHParams {
     // Transformers uses the same floor-derived valid lengths, but clears
     // the pointwise bias on padded frames before the next strided conv.
     bool mask_after_pointwise   = false;
-    // nemo_length_masking: NeMo's MaskedConvSequential at every batch size.
-    // Valid lengths from n_samples / hop (NeMo's get_seq_len), masks after
-    // each stage's ReLU and on attention, and decode stops at the valid
-    // length. None of kestrel's other conventions. KV length_masking =
-    // "nemo" (koyal-ml-120m-1.0, where the 4x subsampler otherwise turns
-    // the zeroed trailing mel frame into a real encoder frame).
-    bool nemo_length_masking    = false;
-
-    // Valid lengths from n_samples / hop and masks on every run, batched
-    // or not (kestrel, transformers or nemo masking).
-    bool masks_every_run() const { return kestrel_length_masking || nemo_length_masking; }
 
     // Speech head on the subsampler output and the long-form pause
     // segmenter it drives. has_vad_head is set when stt.parakeet.vad.hidden
